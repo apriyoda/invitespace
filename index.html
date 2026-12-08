@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InviteSpace — Prototipe Platform Undangan Pernikahan Digital</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF7F2',
+            cream: '#F3ECE4',
+            burgundy: '#6B1D2F',
+            burgundyDark: '#4E1220',
+            gold: '#C59B5F',
+            goldLight: '#E5CFA8',
+            charcoal: '#2A2523',
+            roseBeige: '#E8DDD5',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #2A2523;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Custom Scrollbar for Phone Frame */
+    .phone-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .phone-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .phone-scroll::-webkit-scrollbar-thumb {
+      background: rgba(107, 29, 47, 0.25);
+      border-radius: 9999px;
+    }
+
+    /* Dynamic Theme Variables for Tab 2 Phone Invitation */
+    .theme-adat-jawa {
+      --inv-bg: #FBF6EE;
+      --inv-surface: #FFFDF9;
+      --inv-primary: #5C3A21;
+      --inv-accent: #C59B5F;
+      --inv-text: #3B2718;
+      --inv-muted: #7B5E47;
+      --inv-border: #E5D3B3;
+      --inv-cover-bg: linear-gradient(165deg, #3D2414 0%, #5C3A21 55%, #2B180D 100%);
+      --inv-pattern: radial-gradient(circle at 12px 12px, rgba(197,155,95,0.14) 2px, transparent 0);
+    }
+    .theme-modern-minimalis {
+      --inv-bg: #F8F8F8;
+      --inv-surface: #FFFFFF;
+      --inv-primary: #1F1F1F;
+      --inv-accent: #737373;
+      --inv-text: #171717;
+      --inv-muted: #666666;
+      --inv-border: #E5E5E5;
+      --inv-cover-bg: linear-gradient(165deg, #171717 0%, #333333 60%, #111111 100%);
+      --inv-pattern: linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+    }
+    .theme-rustic {
+      --inv-bg: #F7F3EE;
+      --inv-surface: #FFFDFB;
+      --inv-primary: #8C4A32;
+      --inv-accent: #6B7F64;
+      --inv-text: #3D312A;
+      --inv-muted: #75655C;
+      --inv-border: #E2D5C8;
+      --inv-cover-bg: linear-gradient(165deg, #523428 0%, #7A4633 55%, #3B4937 100%);
+      --inv-pattern: radial-gradient(circle at 10px 10px, rgba(107,127,100,0.12) 2px, transparent 0);
+    }
+    .theme-floral {
+      --inv-bg: #FDF7F8;
+      --inv-surface: #FFFFFF;
+      --inv-primary: #9D4B5E;
+      --inv-accent: #D68C9D;
+      --inv-text: #42272E;
+      --inv-muted: #84606A;
+      --inv-border: #F2D8DF;
+      --inv-cover-bg: linear-gradient(165deg, #6E2D3D 0%, #9D4B5E 55%, #52202C 100%);
+      --inv-pattern: radial-gradient(circle at 14px 14px, rgba(214,140,157,0.16) 2.5px, transparent 0);
+    }
+    .theme-islami {
+      --inv-bg: #F3F8F5;
+      --inv-surface: #FFFFFF;
+      --inv-primary: #14533C;
+      --inv-accent: #C59B5F;
+      --inv-text: #163328;
+      --inv-muted: #4C6B5E;
+      --inv-border: #CFE2D8;
+      --inv-cover-bg: linear-gradient(165deg, #0D3828 0%, #14533C 55%, #09261B 100%);
+      --inv-pattern: radial-gradient(circle at 12px 12px, rgba(20,83,60,0.09) 2px, transparent 0);
+    }
+    .theme-elegan {
+      --inv-bg: #FAF7F2;
+      --inv-surface: #FFFFFF;
+      --inv-primary: #6B1D2F;
+      --inv-accent: #C59B5F;
+      --inv-text: #2A2523;
+      --inv-muted: #6E625D;
+      --inv-border: #E8DDD5;
+      --inv-cover-bg: linear-gradient(165deg, #3A0E19 0%, #6B1D2F 55%, #230910 100%);
+      --inv-pattern: radial-gradient(circle at 12px 12px, rgba(197,155,95,0.12) 2px, transparent 0);
+    }
+
+    .inv-bg { background-color: var(--inv-bg); background-image: var(--inv-pattern); background-size: 24px 24px; }
+    .inv-surface { background-color: var(--inv-surface); border-color: var(--inv-border); }
+    .inv-primary-text { color: var(--inv-primary); }
+    .inv-primary-bg { background-color: var(--inv-primary); }
+    .inv-accent-text { color: var(--inv-accent); }
+    .inv-accent-bg { background-color: var(--inv-accent); }
+    .inv-text { color: var(--inv-text); }
+    .inv-muted { color: var(--inv-muted); }
+    .inv-border { border-color: var(--inv-border); }
+    .inv-cover { background: var(--inv-cover-bg); }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-slow {
+      animation: spinSlow 8s linear infinite;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in-up {
+      animation: fadeInUp 0.4s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-burgundy selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- TOP MODE-SWITCHER BAR (Prototype Navigation across 3 Platform Sides)  -->
+  <!-- ===================================================================== -->
+  <div class="sticky top-0 z-50 bg-charcoal text-ivory border-b border-gold/30 shadow-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col md:flex-row items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-burgundy text-gold font-serif font-bold text-sm border border-gold/40">IS</span>
+        <div class="leading-tight">
+          <p class="text-xs font-semibold tracking-wide text-gold uppercase">Mode Prototipe Interaktif</p>
+          <p class="text-[11px] text-ivory/75">Eksplorasi 3 Sisi Platform InviteSpace (Kota Tegal)</p>
+        </div>
+      </div>
+
+      <!-- 3 Mode Tabs -->
+      <div class="flex items-center bg-white/10 p-1 rounded-xl w-full md:w-auto overflow-x-auto" role="tablist">
+        <button onclick="switchMainTab('tab-website')" id="btn-tab-website"
+          class="mode-tab flex-1 md:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center justify-center gap-1.5 bg-burgundy text-white shadow">
+          <span>🌐</span> <span>1. Website Utama</span>
+        </button>
+        <button onclick="switchMainTab('tab-demo')" id="btn-tab-demo"
+          class="mode-tab flex-1 md:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center justify-center gap-1.5 text-ivory/80 hover:text-white">
+          <span>📱</span> <span>2. Demo Undangan (HP)</span>
+        </button>
+        <button onclick="switchMainTab('tab-admin')" id="btn-tab-admin"
+          class="mode-tab flex-1 md:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center justify-center gap-1.5 text-ivory/80 hover:text-white">
+          <span>⚙️</span> <span>3. Panel Admin & Klien</span>
+          <span id="admin-badge" class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-gold text-charcoal font-bold">4</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 1: WEBSITE UTAMA INVITESPACE (Beranda / Etalase Klien)            -->
+  <!-- ===================================================================== -->
+  <main id="tab-website" class="main-view flex-1">
+    <!-- Website Header -->
+    <header class="bg-ivory/95 backdrop-blur border-b border-roseBeige sticky top-[96px] md:top-[57px] z-40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <a href="#beranda" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-burgundy flex items-center justify-center text-gold shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif text-xl font-bold text-burgundy tracking-tight">InviteSpace</span>
+            <span class="hidden sm:block text-[10px] text-charcoal/60 -mt-1 tracking-widest uppercase">invitespace.id</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-charcoal/80">
+          <a href="#beranda" class="hover:text-burgundy transition">Beranda</a>
+          <a href="#fitur" class="hover:text-burgundy transition">Fitur</a>
+          <a href="#tema" class="hover:text-burgundy transition">Tema</a>
+          <a href="#paket" class="hover:text-burgundy transition">Paket</a>
+          <button onclick="switchMainTab('tab-demo')" class="hover:text-burgundy transition font-semibold text-burgundy">Demo</button>
+          <a href="#pesan" class="hover:text-burgundy transition">Kontak</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a href="#pesan" class="px-4 py-2 rounded-xl bg-burgundy text-white text-xs sm:text-sm font-semibold hover:bg-burgundyDark transition shadow-sm">
+            Pesan Sekarang
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section id="beranda" class="relative overflow-hidden py-14 sm:py-20 px-4 sm:px-6">
+      <div class="absolute inset-0 pointer-events-none opacity-40" style="background-image: radial-gradient(#C59B5F 1px, transparent 1px); background-size: 28px 28px;"></div>
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream border border-gold/40 text-burgundy text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-gold"></span>
+            Platform Undangan Digital Kota Tegal
+          </div>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal leading-[1.12]">
+            Satu Tautan untuk <span class="text-burgundy italic">Hari Bahagia</span>
+          </h1>
+          <p class="text-charcoal/75 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Tinggalkan undangan cetak yang mahal atau gambar PDF yang kaku. Hadirkan undangan pernikahan berbasis website yang interaktif—dilengkapi <strong>countdown, galeri foto, Google Maps, RSVP, hingga buku tamu digital</strong>, didampingi langsung oleh tim kami.
+          </p>
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <button onclick="switchMainTab('tab-demo')" class="px-6 py-3.5 rounded-xl bg-burgundy text-white font-semibold text-sm sm:text-base hover:bg-burgundyDark transition shadow-lg shadow-burgundy/20 flex items-center gap-2">
+              <span>Lihat Demo Undangan</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            </button>
+            <a href="#pesan" class="px-6 py-3.5 rounded-xl bg-white text-burgundy border border-burgundy/30 font-semibold text-sm sm:text-base hover:bg-cream transition">
+              Pesan Sekarang
+            </a>
+          </div>
+          <div class="grid grid-cols-3 gap-4 pt-4 max-w-md border-t border-roseBeige">
+            <div>
+              <p class="font-serif text-2xl font-bold text-burgundy">Rp75rb</p>
+              <p class="text-xs text-charcoal/65">Mulai per undangan</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl font-bold text-burgundy">6+ Tema</p>
+              <p class="text-xs text-charcoal/65">Adat & Modern</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl font-bold text-burgundy">2–5 Hari</p>
+              <p class="text-xs text-charcoal/65">Dibantu Tim Penuh</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Visual Mockup Preview -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-[290px] sm:w-[310px] rounded-[36px] bg-charcoal p-3 shadow-2xl border-4 border-gold/40">
+            <div class="bg-[#3A0E19] rounded-[28px] overflow-hidden text-center text-ivory px-5 py-8 relative">
+              <div class="w-16 h-1 bg-white/20 rounded-full mx-auto mb-6"></div>
+              <p class="text-[10px] tracking-[0.25em] uppercase text-goldLight mb-2">The Wedding Of</p>
+              <div class="w-20 h-20 mx-auto rounded-full border-2 border-gold/70 bg-burgundyDark/60 flex items-center justify-center mb-3">
+                <span class="font-serif text-2xl text-gold">A & N</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-white">Aditya & Nadia</h3>
+              <p class="text-xs text-ivory/80 mt-1">Minggu, 18 April 2027 • Kota Tegal</p>
+
+              <div class="mt-5 p-3 rounded-2xl bg-white/10 border border-gold/30 backdrop-blur-sm">
+                <p class="text-[10px] text-goldLight">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+                <p class="text-sm font-semibold text-white mt-0.5">Budi Santoso</p>
+              </div>
+
+              <button onclick="switchMainTab('tab-demo')" class="mt-6 w-full py-2.5 rounded-xl bg-gold text-charcoal font-bold text-xs tracking-wide hover:bg-goldLight transition shadow">
+                Buka Undangan Demo →
+              </button>
+              <p class="text-[10px] text-ivory/50 mt-4">invitespace.id/aditya-nadia</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fitur Unggulan (5 Cards) -->
+    <section id="fitur" class="py-16 px-4 sm:px-6 bg-white border-y border-roseBeige">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-xs font-bold tracking-widest uppercase text-gold mb-2">Fitur Unggulan</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Lengkap, Interaktif, dan Mudah Diakses Tamu</h2>
+          <p class="text-sm sm:text-base text-charcoal/70 mt-3">Seluruh informasi akad dan resepsi tersaji rapi dalam satu tautan yang nyaman dibuka lewat ponsel.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <div class="p-5 rounded-2xl bg-ivory border border-roseBeige hover:border-gold transition">
+            <div class="w-11 h-11 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center text-xl mb-4">⏳</div>
+            <h3 class="font-serif font-bold text-lg text-charcoal mb-1.5">Countdown</h3>
+            <p class="text-xs text-charcoal/70 leading-relaxed">Hitung mundur otomatis menuju hari akad & resepsi sesuai zona waktu WIB/WITA/WIT.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-ivory border border-roseBeige hover:border-gold transition">
+            <div class="w-11 h-11 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center text-xl mb-4">🖼️</div>
+            <h3 class="font-serif font-bold text-lg text-charcoal mb-1.5">Galeri Foto</h3>
+            <p class="text-xs text-charcoal/70 leading-relaxed">Tampilkan momen prewedding terbaik dengan kompresi WebP agar tetap cepat dibuka.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-ivory border border-roseBeige hover:border-gold transition">
+            <div class="w-11 h-11 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center text-xl mb-4">📍</div>
+            <h3 class="font-serif font-bold text-lg text-charcoal mb-1.5">Google Maps</h3>
+            <p class="text-xs text-charcoal/70 leading-relaxed">Peta lokasi akad & resepsi terintegrasi tombol Petunjuk Arah langsung ke HP tamu.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-ivory border border-roseBeige hover:border-gold transition">
+            <div class="w-11 h-11 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center text-xl mb-4">✅</div>
+            <h3 class="font-serif font-bold text-lg text-charcoal mb-1.5">RSVP Digital</h3>
+            <p class="text-xs text-charcoal/70 leading-relaxed">Tamu konfirmasi kehadiran & jumlah orang; pasangan mendapat rekap rapi untuk konsumsi.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-ivory border border-roseBeige hover:border-gold transition">
+            <div class="w-11 h-11 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center text-xl mb-4">💌</div>
+            <h3 class="font-serif font-bold text-lg text-charcoal mb-1.5">Buku Tamu & QR</h3>
+            <p class="text-xs text-charcoal/70 leading-relaxed">Kolom ucapan & doa dengan moderasi, dilengkapi QR Code unik untuk kartu fisik/meja tamu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Katalog 6 Tema Populer -->
+    <section id="tema" class="py-16 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+          <div>
+            <p class="text-xs font-bold tracking-widest uppercase text-gold mb-2">Katalog Tema Awal</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">6 Pilihan Tema Pernikahan Populer</h2>
+          </div>
+          <p class="text-sm text-charcoal/70 max-w-md">Klik <strong>Pratinjau Tema</strong> pada kartu mana saja untuk langsung mencoba tampilannya di layar HP.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="theme-catalog-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Paket & Harga -->
+    <section id="paket" class="py-16 px-4 sm:px-6 bg-cream/60 border-y border-roseBeige">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-xs font-bold tracking-widest uppercase text-gold mb-2">Paket & Harga Transparan</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Pilih Paket Sesuai Kebutuhan Acara</h2>
+          <p class="text-sm sm:text-base text-charcoal/70 mt-3">Harga per undangan, tanpa biaya tersembunyi, dan seluruh proses pengerjaan dibantu oleh tim InviteSpace.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+          <!-- Basic -->
+          <div class="bg-white rounded-3xl p-7 border border-roseBeige flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-cream text-charcoal text-xs font-bold">Basic</span>
+                <span class="text-xs text-charcoal/60">Pengerjaan 2 hari kerja</span>
+              </div>
+              <p class="font-serif text-4xl font-bold text-charcoal mt-4">Rp75.000 <span class="text-xs font-sans font-normal text-charcoal/60">/ undangan</span></p>
+              <p class="text-xs text-charcoal/70 mt-2">Cocok untuk pernikahan sederhana atau akad bersama keluarga dan kerabat dekat.</p>
+              <ul class="mt-6 space-y-2.5 text-sm text-charcoal/85">
+                <li class="flex items-start gap-2"><span class="text-burgundy font-bold">✓</span> Template standar</li>
+                <li class="flex items-start gap-2"><span class="text-burgundy font-bold">✓</span> Profil mempelai & data keluarga</li>
+                <li class="flex items-start gap-2"><span class="text-burgundy font-bold">✓</span> Countdown (hitung mundur)</li>
+                <li class="flex items-start gap-2"><span class="text-burgundy font-bold">✓</span> Galeri hingga <strong>6 foto</strong></li>
+                <li class="flex items-start gap-2"><span class="text-burgundy font-bold">✓</span> <strong>1 lokasi</strong> Google Maps</li>
+                <li class="flex items-start gap-2"><span class="text-burgundy font-bold">✓</span> Masa aktif <strong>30 hari</strong> & 1x revisi</li>
+              </ul>
+            </div>
+            <div class="mt-8 space-y-2.5">
+              <button onclick="selectPackageForOrder('Basic')" class="w-full py-3 rounded-xl bg-charcoal text-white font-semibold text-sm hover:bg-burgundy transition">Pilih Paket Basic</button>
+              <button onclick="openDemoWith('basic', null)" class="w-full py-2.5 rounded-xl bg-ivory text-charcoal border border-roseBeige font-semibold text-xs hover:bg-cream transition">Coba Demo Paket Basic</button>
+            </div>
+          </div>
+
+          <!-- Premium -->
+          <div class="bg-burgundy text-white rounded-3xl p-7 border-2 border-gold flex flex-col justify-between shadow-xl relative">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gold text-charcoal text-xs font-bold shadow">
+              ★ Paling Populer
+            </div>
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-white/15 text-goldLight text-xs font-bold">Premium</span>
+                <span class="text-xs text-ivory/75">Pengerjaan 3 hari kerja</span>
+              </div>
+              <p class="font-serif text-4xl font-bold text-white mt-4">Rp150.000 <span class="text-xs font-sans font-normal text-ivory/70">/ undangan</span></p>
+              <p class="text-xs text-ivory/80 mt-2">Pilihan favorit dengan kisah cinta, musik latar, dua lokasi peta, dan konfirmasi kehadiran.</p>
+              <ul class="mt-6 space-y-2.5 text-sm text-ivory/95">
+                <li class="flex items-start gap-2"><span class="text-gold font-bold">✓</span> Semua fitur Basic + <strong>Template premium</strong></li>
+                <li class="flex items-start gap-2"><span class="text-gold font-bold">✓</span> Kisah cinta (<em>Love Story</em>)</li>
+                <li class="flex items-start gap-2"><span class="text-gold font-bold">✓</span> Musik latar romantis</li>
+                <li class="flex items-start gap-2"><span class="text-gold font-bold">✓</span> Galeri hingga <strong>15 foto</strong></li>
+                <li class="flex items-start gap-2"><span class="text-gold font-bold">✓</span> <strong>2 lokasi</strong> Google Maps (Akad & Resepsi)</li>
+                <li class="flex items-start gap-2"><span class="text-gold font-bold">✓</span> <strong>RSVP</strong> konfirmasi kehadiran tamu</li>
+                <li class="flex items-start gap-2"><span class="text-gold font-bold">✓</span> Masa aktif <strong>90 hari</strong> & 2x revisi</li>
+              </ul>
+            </div>
+            <div class="mt-8 space-y-2.5">
+              <button onclick="selectPackageForOrder('Premium')" class="w-full py-3 rounded-xl bg-gold text-charcoal font-bold text-sm hover:bg-goldLight transition shadow">Pilih Paket Premium</button>
+              <button onclick="openDemoWith('premium', null)" class="w-full py-2.5 rounded-xl bg-white/10 text-white border border-white/25 font-semibold text-xs hover:bg-white/20 transition">Coba Demo Paket Premium</button>
+            </div>
+          </div>
+
+          <!-- Exclusive -->
+          <div class="bg-white rounded-3xl p-7 border border-roseBeige flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-burgundy/10 text-burgundy text-xs font-bold">Exclusive</span>
+                <span class="text-xs text-charcoal/60">Pengerjaan 5 hari kerja</span>
+              </div>
+              <p class="font-serif text-4xl font-bold text-charcoal mt-4">Rp300.000 <span class="text-xs font-sans font-normal text-charcoal/60">/ undangan</span></p>
+              <p class="text-xs text-charcoal/70 mt-2">Lengkap untuk resepsi besar dengan desain kustom, buku tamu digital, dan tautan personal.</p>
+              <ul class="mt-6 space-y-2.5 text-sm text-charcoal/85">
+                <li class="flex items-start gap-2"><span class="text-burgundy font-bold">✓</span> Semua fitur Premium + <strong>Desain kustom</strong></li>
+                <li class="flex items-start gap-2"><span class="text-burgundy font-bold">✓</span> Galeri hingga <strong>30 foto</strong></li>
+                <li class="flex items-start gap-2"><span class="text-burgundy font-bold">✓</span> Hingga <strong>3 lokasi</strong> Google Maps</li>
+                <li class="flex items-start gap-2"><span class="text-burgundy font-bold">✓</span> RSVP dengan <strong>rekap & ekspor Excel</strong></li>
+                <li class="flex items-start gap-2"><span class="text-burgundy font-bold">✓</span> <strong>Buku tamu digital</strong> (ucapan & doa)</li>
+                <li class="flex items-start gap-2"><span class="text-burgundy font-bold">✓</span> <strong>Tautan personal</strong> per nama tamu</li>
+                <li class="flex items-start gap-2"><span class="text-burgundy font-bold">✓</span> Masa aktif <strong>180 hari</strong> & 3x revisi</li>
+              </ul>
+            </div>
+            <div class="mt-8 space-y-2.5">
+              <button onclick="selectPackageForOrder('Exclusive')" class="w-full py-3 rounded-xl bg-burgundy text-white font-semibold text-sm hover:bg-burgundyDark transition">Pilih Paket Exclusive</button>
+              <button onclick="openDemoWith('exclusive', null)" class="w-full py-2.5 rounded-xl bg-ivory text-charcoal border border-roseBeige font-semibold text-xs hover:bg-cream transition">Coba Demo Paket Exclusive</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cara Pesan (3 Steps) -->
+    <section class="py-16 px-4 sm:px-6 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-xl mx-auto mb-12">
+          <p class="text-xs font-bold tracking-widest uppercase text-gold mb-2">Alur Pemesanan</p>
+          <h2 class="font-serif text-3xl font-bold text-charcoal">3 Langkah Mudah Undangan Siap Sebar</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-ivory border border-roseBeige relative">
+            <span class="w-10 h-10 rounded-full bg-burgundy text-gold font-serif font-bold text-lg flex items-center justify-center mb-4">1</span>
+            <h3 class="font-serif font-bold text-xl text-charcoal mb-2">Pilih Paket & Tema</h3>
+            <p class="text-sm text-charcoal/70">Tentukan paket Basic, Premium, atau Exclusive serta tema favorit dari katalog demo kami.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-ivory border border-roseBeige relative">
+            <span class="w-10 h-10 rounded-full bg-burgundy text-gold font-serif font-bold text-lg flex items-center justify-center mb-4">2</span>
+            <h3 class="font-serif font-bold text-xl text-charcoal mb-2">Isi Data & Pratinjau</h3>
+            <p class="text-sm text-charcoal/70">Kirim data mempelai, jadwal, lokasi, dan foto. Tim kami menyusun undangan & mengirim pratinjau untuk disetujui.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-ivory border border-roseBeige relative">
+            <span class="w-10 h-10 rounded-full bg-burgundy text-gold font-serif font-bold text-lg flex items-center justify-center mb-4">3</span>
+            <h3 class="font-serif font-bold text-xl text-charcoal mb-2">Terima Tautan & QR Code</h3>
+            <p class="text-sm text-charcoal/70">Undangan terbit! Bagikan satu tautan via WhatsApp & media sosial, atau cetak QR Code di kartu fisik.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimoni Klien & Mitra Kota Tegal -->
+    <section class="py-16 px-4 sm:px-6 border-t border-roseBeige">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-xl mx-auto mb-10">
+          <p class="text-xs font-bold tracking-widest uppercase text-gold mb-2">Testimoni</p>
+          <h2 class="font-serif text-3xl font-bold text-charcoal">Dipercaya Pasangan & Mitra di Kota Tegal</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-roseBeige shadow-sm">
+            <div class="text-gold text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-charcoal/80 italic leading-relaxed">"Hemat banget dibanding cetak ratusan kartu. Keluarga di luar Kota Tegal langsung bisa klik Google Maps ke gedung resepsi tanpa nyasar."</p>
+            <div class="mt-4 pt-4 border-t border-roseBeige">
+              <p class="font-semibold text-sm text-charcoal">Dimas & Laras</p>
+              <p class="text-xs text-charcoal/60">Paket Premium • Tegal Timur</p>
+            </div>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-roseBeige shadow-sm">
+            <div class="text-gold text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-charcoal/80 italic leading-relaxed">"Fitur RSVP dan ekspor Excel-nya sangat membantu orang tua menghitung porsi katering. Timnya ramah dan cepat saat kami minta revisi jam akad."</p>
+            <div class="mt-4 pt-4 border-t border-roseBeige">
+              <p class="font-semibold text-sm text-charcoal">Rizky & Aulia</p>
+              <p class="text-xs text-charcoal/60">Paket Exclusive • Slawi & Tegal</p>
+            </div>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-roseBeige shadow-sm">
+            <div class="text-gold text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-charcoal/80 italic leading-relaxed">"Sebagai perias pengantin di Tegal, saya sering rekomendasikan InviteSpace ke klien lewat kode referral. Tampilannya elegan dan tidak ada iklan."</p>
+            <div class="mt-4 pt-4 border-t border-roseBeige">
+              <p class="font-semibold text-sm text-charcoal">Rina Makeup (Mitra MUA)</p>
+              <p class="text-xs text-charcoal/60">Mitra Jasa Pernikahan • Kota Tegal</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulir Pemesanan Interaktif -->
+    <section id="pesan" class="py-16 px-4 sm:px-6 bg-burgundy text-ivory">
+      <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <p class="text-xs font-bold tracking-widest uppercase text-gold">Pesan Sekarang</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Siap Buat Undangan Pernikahanmu?</h2>
+          <p class="text-sm text-ivory/80 leading-relaxed">
+            Isi formulir di samping. Pesananmu akan langsung masuk ke <strong>Panel Admin (Tab 3)</strong> dan kamu akan melihat pratinjau pesan konfirmasi WhatsApp Business kami.
+          </p>
+          <div class="pt-4 space-y-3 text-sm text-ivory/90">
+            <p class="flex items-center gap-2.5"><span>📍</span> Kota Tegal, Jawa Tengah</p>
+            <p class="flex items-center gap-2.5"><span>💬</span> WhatsApp Business: +62 812-3456-7890</p>
+            <p class="flex items-center gap-2.5"><span>⏰</span> Layanan Admin: 09.00 – 21.00 WIB</p>
+          </div>
+        </div>
+
+        <form id="order-form" onsubmit="handleOrderSubmit(event)" class="lg:col-span-7 bg-white text-charcoal rounded-3xl p-6 sm:p-8 shadow-2xl space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal/80 mb-1">Nama Mempelai Pria *</label>
+              <input type="text" id="ord-groom" required placeholder="Contoh: Bagas Pratama" class="w-full px-3.5 py-2.5 rounded-xl border border-roseBeige text-sm focus:outline-none focus:border-burgundy" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal/80 mb-1">Nama Mempelai Wanita *</label>
+              <input type="text" id="ord-bride" required placeholder="Contoh: Citra Lestari" class="w-full px-3.5 py-2.5 rounded-xl border border-roseBeige text-sm focus:outline-none focus:border-burgundy" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal/80 mb-1">Tanggal Pernikahan *</label>
+              <input type="date" id="ord-date" required value="2027-05-16" class="w-full px-3.5 py-2.5 rounded-xl border border-roseBeige text-sm focus:outline-none focus:border-burgundy" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal/80 mb-1">Nomor WhatsApp *</label>
+              <input type="tel" id="ord-wa" required placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-roseBeige text-sm focus:outline-none focus:border-burgundy" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal/80 mb-1">Pilihan Paket *</label>
+              <select id="ord-pkg" class="w-full px-3.5 py-2.5 rounded-xl border border-roseBeige text-sm bg-white focus:outline-none focus:border-burgundy">
+                <option value="Basic">Basic — Rp75.000</option>
+                <option value="Premium" selected>Premium — Rp150.000</option>
+                <option value="Exclusive">Exclusive — Rp300.000</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal/80 mb-1">Pilihan Tema *</label>
+              <select id="ord-theme" class="w-full px-3.5 py-2.5 rounded-xl border border-roseBeige text-sm bg-white focus:outline-none focus:border-burgundy">
+                <option value="Adat Jawa">Adat Jawa</option>
+                <option value="Modern Minimalis">Modern Minimalis</option>
+                <option value="Rustic">Rustic</option>
+                <option value="Floral">Floral</option>
+                <option value="Islami">Islami</option>
+                <option value="Elegan" selected>Elegan</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-charcoal/80 mb-1">Kode Referral Mitra (Opsional)</label>
+            <input type="text" id="ord-ref" placeholder="Contoh: MUATEGAL10 (jika direkomendasikan MUA/Fotografer)" class="w-full px-3.5 py-2.5 rounded-xl border border-roseBeige text-sm focus:outline-none focus:border-burgundy" />
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-burgundy text-white font-bold text-sm hover:bg-burgundyDark transition shadow-lg">
+            Kirim Pesanan & Lanjut ke WhatsApp
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-ivory/80 py-10 px-4 sm:px-6 text-sm">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+        <div>
+          <span class="font-serif text-xl font-bold text-white">InviteSpace</span>
+          <p class="text-xs text-ivory/60 mt-1">Satu Tautan untuk Hari Bahagia • Kota Tegal, Jawa Tengah</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-5 text-xs">
+          <button onclick="openPrivacyModal()" class="hover:text-gold transition underline">Syarat Layanan & Kebijakan Privasi (UU PDP)</button>
+          <span>Instagram: @invitespace.id</span>
+          <span>TikTok: @invitespace.id</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 2: DEMO UNDANGAN DIGITAL (Tampilan HP Tamu + Simulator Controls)  -->
+  <!-- ===================================================================== -->
+  <section id="tab-demo" class="main-view hidden flex-1 py-8 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left: Simulator Control Panel -->
+      <aside class="lg:col-span-5 bg-white rounded-3xl p-6 border border-roseBeige shadow-sm space-y-6 lg:sticky lg:top-[76px]">
+        <div>
+          <span class="px-2.5 py-1 rounded-full bg-burgundy/10 text-burgundy text-[11px] font-bold uppercase tracking-wider">Panel Simulasi Tamu</span>
+          <h2 class="font-serif text-2xl font-bold text-charcoal mt-2">Uji Coba Undangan Digital</h2>
+          <p class="text-xs text-charcoal/70 mt-1">Ubah paket, tema, atau nama tamu di bawah ini untuk melihat perubahan tampilan undangan di layar HP secara langsung.</p>
+        </div>
+
+        <!-- Package Switcher -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-charcoal/70 mb-2">1. Simulasi Paket</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="setDemoPackage('basic')" id="sim-pkg-basic" class="sim-pkg-btn py-2.5 px-2 rounded-xl border text-xs font-semibold transition">Basic<br><span class="text-[10px] font-normal opacity-75">Rp75rb</span></button>
+            <button onclick="setDemoPackage('premium')" id="sim-pkg-premium" class="sim-pkg-btn py-2.5 px-2 rounded-xl border text-xs font-semibold transition">Premium<br><span class="text-[10px] font-normal opacity-75">Rp150rb</span></button>
+            <button onclick="setDemoPackage('exclusive')" id="sim-pkg-exclusive" class="sim-pkg-btn py-2.5 px-2 rounded-xl border text-xs font-semibold transition">Exclusive<br><span class="text-[10px] font-normal opacity-75">Rp300rb</span></button>
+          </div>
+          <p id="sim-pkg-desc" class="text-[11px] text-burgundy bg-cream/80 p-2.5 rounded-xl mt-2.5 border border-roseBeige"></p>
+        </div>
+
+        <!-- Theme Switcher -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-charcoal/70 mb-2">2. Simulasi 6 Tema Desain</label>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="sim-theme-buttons">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Personal Guest Name (Exclusive) -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-charcoal/70 mb-1.5">3. Nama Tamu (Tautan Personal Exclusive)</label>
+          <input type="text" id="sim-guest-input" value="Bapak/Ibu Budi Santoso" oninput="updateGuestName(this.value)"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-roseBeige text-sm focus:outline-none focus:border-burgundy" />
+          <div class="mt-2 p-2.5 rounded-xl bg-ivory border border-roseBeige text-[11px] font-mono text-charcoal/80 break-all">
+            🔗 <span id="sim-url-preview">invitespace.id/aditya-nadia?to=Bapak-Ibu-Budi-Santoso</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="grid grid-cols-2 gap-3 pt-2 border-t border-roseBeige">
+          <button onclick="openQrModal('Aditya Pratama & Nadia Kusuma', document.getElementById('sim-url-preview').textContent)"
+            class="py-2.5 px-3 rounded-xl bg-burgundy text-white text-xs font-semibold hover:bg-burgundyDark transition flex items-center justify-center gap-1.5">
+            <span>📱</span> QR Code & Tautan
+          </button>
+          <button onclick="resetInvitationCover()"
+            class="py-2.5 px-3 rounded-xl bg-cream text-charcoal border border-roseBeige text-xs font-semibold hover:bg-roseBeige/50 transition flex items-center justify-center gap-1.5">
+            <span>↺</span> Reset Sampul
+          </button>
+        </div>
+      </aside>
+
+      <!-- Right: Realistic Mobile Phone Frame -->
+      <div class="lg:col-span-7 flex flex-col items-center">
+        <div class="w-full max-w-[390px] h-[740px] rounded-[46px] bg-charcoal p-3 shadow-2xl border-[5px] border-gold/40 relative flex flex-col">
+          <!-- Phone Notch -->
+          <div class="w-28 h-5 bg-charcoal rounded-b-2xl absolute top-2 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center">
+            <div class="w-12 h-1 bg-white/20 rounded-full"></div>
+          </div>
+
+          <!-- Phone Screen Container -->
+          <div id="phone-screen" class="theme-elegan flex-1 rounded-[36px] overflow-hidden relative inv-bg inv-text flex flex-col">
+
+            <!-- Floating Music Button (Premium & Exclusive) -->
+            <button id="music-toggle-btn" onclick="toggleMusic()" class="hidden absolute bottom-5 right-4 z-30 w-10 h-10 rounded-full inv-primary-bg text-white shadow-lg flex items-center justify-center border-2 border-white/60" title="Putar / Jeda Musik Latar">
+              <span id="music-icon" class="text-sm">🎵</span>
+            </button>
+
+            <!-- 1. SEALED COVER OVERLAY -->
+            <div id="inv-cover-overlay" class="absolute inset-0 z-20 inv-cover text-white flex flex-col items-center justify-between px-6 py-12 text-center transition-all duration-700">
+              <div class="mt-4">
+                <p class="text-[10px] tracking-[0.3em] uppercase opacity-80">Undangan Pernikahan</p>
+                <div class="w-12 h-[1px] bg-white/40 mx-auto mt-2"></div>
+              </div>
+
+              <div class="space-y-3">
+                <!-- Ornamental Monogram -->
+                <div class="w-24 h-24 mx-auto rounded-full border-2 border-white/40 bg-white/10 backdrop-blur-sm flex items-center justify-center shadow-inner">
+                  <span class="font-serif text-3xl tracking-wider">A & N</span>
+                </div>
+                <h1 class="font-serif text-3xl font-bold tracking-tight">Aditya & Nadia</h1>
+                <p class="text-xs opacity-90 tracking-wide">Minggu, 18 April 2027 • Kota Tegal</p>
+              </div>
+
+              <div class="w-full space-y-4">
+                <!-- Exclusive Personal Guest Greeting -->
+                <div id="cover-guest-box" class="p-3.5 rounded-2xl bg-white/10 border border-white/25 backdrop-blur-sm">
+                  <p class="text-[10px] uppercase tracking-wider opacity-80">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+                  <p id="cover-guest-name" class="text-sm font-bold mt-1">Bapak/Ibu Budi Santoso</p>
+                </div>
+
+                <button onclick="openInvitation()" class="w-full py-3.5 rounded-full bg-white text-charcoal font-bold text-xs tracking-widest uppercase shadow-xl hover:scale-[1.02] transition flex items-center justify-center gap-2">
+                  <span>✉️</span> Buka Undangan
+                </button>
+              </div>
+            </div>
+
+            <!-- SCROLLABLE INVITATION CONTENT -->
+            <div id="inv-scroll-body" class="flex-1 overflow-y-auto phone-scroll pb-10">
+
+              <!-- Hero Inside -->
+              <div class="pt-12 pb-8 px-6 text-center inv-surface border-b inv-border">
+                <p class="text-[10px] uppercase tracking-[0.25em] inv-accent-text font-semibold">Assalamu'alaikum Wr. Wb.</p>
+                <h2 class="font-serif text-3xl font-bold inv-primary-text mt-2">Aditya & Nadia</h2>
+                <p class="text-xs inv-muted mt-2 leading-relaxed">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+
+                <!-- Countdown Live -->
+                <div class="mt-6 grid grid-cols-4 gap-2">
+                  <div class="p-2.5 rounded-xl inv-bg border inv-border">
+                    <p id="cd-days" class="font-serif text-xl font-bold inv-primary-text">00</p>
+                    <p class="text-[9px] uppercase inv-muted">Hari</p>
+                  </div>
+                  <div class="p-2.5 rounded-xl inv-bg border inv-border">
+                    <p id="cd-hours" class="font-serif text-xl font-bold inv-primary-text">00</p>
+                    <p class="text-[9px] uppercase inv-muted">Jam</p>
+                  </div>
+                  <div class="p-2.5 rounded-xl inv-bg border inv-border">
+                    <p id="cd-mins" class="font-serif text-xl font-bold inv-primary-text">00</p>
+                    <p class="text-[9px] uppercase inv-muted">Menit</p>
+                  </div>
+                  <div class="p-2.5 rounded-xl inv-bg border inv-border">
+                    <p id="cd-secs" class="font-serif text-xl font-bold inv-primary-text">00</p>
+                    <p class="text-[9px] uppercase inv-muted">Detik</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Profil Mempelai -->
+              <div class="px-5 py-7 space-y-5 text-center">
+                <div class="inv-surface rounded-2xl p-5 border inv-border shadow-sm">
+                  <div class="w-20 h-20 mx-auto rounded-full inv-bg border-2 inv-border flex items-center justify-center mb-3 overflow-hidden">
+                    <svg class="w-14 h-14 inv-primary-text opacity-85" viewBox="0 0 64 64" fill="currentColor">
+                      <circle cx="32" cy="22" r="11"/><path d="M14 54c0-10 8-17 18-17s18 7 18 17z"/>
+                    </svg>
+                  </div>
+                  <h3 class="font-serif text-xl font-bold inv-primary-text">Aditya Pratama, S.Kom.</h3>
+                  <p class="text-[11px] inv-muted mt-1">Putra Pertama dari<br><strong>Bpk. H. Hendra Wijaya & Ibu Hj. Siti Aminah</strong></p>
+                </div>
+
+                <div class="font-serif text-2xl inv-accent-text">&amp;</div>
+
+                <div class="inv-surface rounded-2xl p-5 border inv-border shadow-sm">
+                  <div class="w-20 h-20 mx-auto rounded-full inv-bg border-2 inv-border flex items-center justify-center mb-3 overflow-hidden">
+                    <svg class="w-14 h-14 inv-primary-text opacity-85" viewBox="0 0 64 64" fill="currentColor">
+                      <circle cx="32" cy="22" r="11"/><path d="M16 54c0-10 7-17 16-17s16 7 16 17z"/>
+                    </svg>
+                  </div>
+                  <h3 class="font-serif text-xl font-bold inv-primary-text">Nadia Kusuma, S.E.</h3>
+                  <p class="text-[11px] inv-muted mt-1">Putri Kedua dari<br><strong>Bpk. Drs. Bambang Susilo & Ibu Ratna Dewi</strong></p>
+                </div>
+              </div>
+
+              <!-- 3. Kisah Cinta (Premium & Exclusive) -->
+              <div id="sec-lovestory" class="px-5 py-6">
+                <div class="inv-surface rounded-2xl p-5 border inv-border shadow-sm">
+                  <p class="text-[10px] uppercase tracking-widest inv-accent-text font-bold text-center">Kisah Cinta</p>
+                  <h3 class="font-serif text-xl font-bold inv-primary-text text-center mb-4">Perjalanan Kami</h3>
+                  <div class="space-y-4 border-l-2 inv-border pl-4 ml-2">
+                    <div>
+                      <span class="text-[10px] font-bold inv-accent-text">2022 • Pertama Bertemu</span>
+                      <p class="text-xs inv-muted mt-0.5">Pertemuan singkat di kegiatan kampus Kota Tegal yang menjadi awal persahabatan hangat.</p>
+                    </div>
+                    <div>
+                      <span class="text-[10px] font-bold inv-accent-text">2026 • Lamaran</span>
+                      <p class="text-xs inv-muted mt-0.5">Kedua keluarga bertemu dan mengikat janji suci menuju jenjang pernikahan.</p>
+                    </div>
+                    <div>
+                      <span class="text-[10px] font-bold inv-accent-text">2027 • Hari Bahagia</span>
+                      <p class="text-xs inv-muted mt-0.5">Dengan restu orang tua, kami melangkah bersama memulai lembaran baru.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. Detail Acara & Lokasi Google Maps -->
+              <div class="px-5 py-6 space-y-4">
+                <div class="text-center">
+                  <p class="text-[10px] uppercase tracking-widest inv-accent-text font-bold">Rangkaian Acara</p>
+                  <h3 class="font-serif text-2xl font-bold inv-primary-text">Waktu & Lokasi</h3>
+                </div>
+
+                <!-- Lokasi 1: Akad (Semua Paket) -->
+                <div class="inv-surface rounded-2xl p-5 border inv-border shadow-sm text-center space-y-2">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full inv-bg text-[10px] font-bold inv-primary-text border inv-border">Lokasi 1</span>
+                  <h4 class="font-serif text-lg font-bold inv-primary-text">Akad Nikah</h4>
+                  <p class="text-xs font-semibold">Minggu, 18 April 2027</p>
+                  <p class="text-xs inv-muted">08.00 – 10.00 WIB</p>
+                  <p class="text-xs inv-muted">Masjid Agung Kota Tegal, Jl. KH. Wahid Hasyim</p>
+                  <a href="https://maps.google.com/?q=Masjid+Agung+Kota+Tegal" target="_blank" rel="noopener"
+                    class="inline-flex items-center gap-1.5 mt-2 px-4 py-2 rounded-xl inv-primary-bg text-white text-xs font-semibold hover:opacity-90 transition">
+                    <span>📍</span> Petunjuk Arah (Google Maps)
+                  </a>
+                </div>
+
+                <!-- Lokasi 2: Resepsi (Premium & Exclusive) -->
+                <div id="loc-resepsi" class="inv-surface rounded-2xl p-5 border inv-border shadow-sm text-center space-y-2">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full inv-bg text-[10px] font-bold inv-primary-text border inv-border">Lokasi 2 (Premium+)</span>
+                  <h4 class="font-serif text-lg font-bold inv-primary-text">Resepsi Pernikahan</h4>
+                  <p class="text-xs font-semibold">Minggu, 18 April 2027</p>
+                  <p class="text-xs inv-muted">11.00 – 14.00 WIB</p>
+                  <p class="text-xs inv-muted">Gedung Arofah / Bahari Inn Kota Tegal</p>
+                  <a href="https://maps.google.com/?q=Bahari+Inn+Tegal" target="_blank" rel="noopener"
+                    class="inline-flex items-center gap-1.5 mt-2 px-4 py-2 rounded-xl inv-primary-bg text-white text-xs font-semibold hover:opacity-90 transition">
+                    <span>📍</span> Petunjuk Arah (Google Maps)
+                  </a>
+                </div>
+
+                <!-- Lokasi 3: Ngunduh Mantu (Exclusive) -->
+                <div id="loc-ngunduh" class="inv-surface rounded-2xl p-5 border inv-border shadow-sm text-center space-y-2">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full inv-bg text-[10px] font-bold inv-primary-text border inv-border">Lokasi 3 (Exclusive)</span>
+                  <h4 class="font-serif text-lg font-bold inv-primary-text">Ngunduh Mantu</h4>
+                  <p class="text-xs font-semibold">Sabtu, 24 April 2027</p>
+                  <p class="text-xs inv-muted">10.00 – 13.00 WIB</p>
+                  <p class="text-xs inv-muted">Kediaman Mempelai Pria, Tegal Selatan</p>
+                  <a href="https://maps.google.com/?q=Tegal+Selatan" target="_blank" rel="noopener"
+                    class="inline-flex items-center gap-1.5 mt-2 px-4 py-2 rounded-xl inv-primary-bg text-white text-xs font-semibold hover:opacity-90 transition">
+                    <span>📍</span> Petunjuk Arah (Google Maps)
+                  </a>
+                </div>
+              </div>
+
+              <!-- 5. Galeri Foto -->
+              <div class="px-5 py-6">
+                <div class="flex items-center justify-between mb-3">
+                  <div>
+                    <p class="text-[10px] uppercase tracking-widest inv-accent-text font-bold">Momen Bahagia</p>
+                    <h3 class="font-serif text-xl font-bold inv-primary-text">Galeri Prewedding</h3>
+                  </div>
+                  <span id="gallery-limit-badge" class="px-2.5 py-1 rounded-full inv-surface border inv-border text-[10px] font-bold inv-primary-text">Maks. 30 Foto</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5" id="inv-gallery-grid">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <!-- 6. RSVP Konfirmasi Kehadiran (Premium & Exclusive) -->
+              <div id="sec-rsvp" class="px-5 py-6">
+                <div class="inv-surface rounded-2xl p-5 border inv-border shadow-sm">
+                  <p class="text-[10px] uppercase tracking-widest inv-accent-text font-bold text-center">RSVP</p>
+                  <h3 class="font-serif text-xl font-bold inv-primary-text text-center mb-1">Konfirmasi Kehadiran</h3>
+                  <p class="text-[11px] inv-muted text-center mb-4">Bantu kami mempersiapkan jamuan terbaik untuk Anda.</p>
+
+                  <form onsubmit="handleRsvpSubmit(event)" class="space-y-3">
+                    <input type="text" id="rsvp-name" required placeholder="Nama Lengkap Anda" class="w-full px-3 py-2 rounded-xl border inv-border text-xs bg-white text-charcoal focus:outline-none" />
+                    <div class="grid grid-cols-2 gap-2">
+                      <select id="rsvp-status" class="px-3 py-2 rounded-xl border inv-border text-xs bg-white text-charcoal">
+                        <option value="Hadir">✓ Hadir</option>
+                        <option value="Tidak Hadir">✕ Tidak Hadir</option>
+                        <option value="Masih Ragu">? Masih Ragu</option>
+                      </select>
+                      <select id="rsvp-count" class="px-3 py-2 rounded-xl border inv-border text-xs bg-white text-charcoal">
+                        <option value="1">1 Orang</option>
+                        <option value="2" selected>2 Orang</option>
+                        <option value="3">3 Orang</option>
+                        <option value="4">4 Orang</option>
+                        <option value="5">5 Orang</option>
+                      </select>
+                    </div>
+                    <button type="submit" class="w-full py-2.5 rounded-xl inv-primary-bg text-white text-xs font-bold hover:opacity-90 transition">
+                      Kirim Konfirmasi RSVP
+                    </button>
+                  </form>
+                  <p id="rsvp-live-summary" class="text-[11px] inv-muted text-center mt-3 pt-3 border-t inv-border"></p>
+                </div>
+              </div>
+
+              <!-- 7. Buku Tamu Digital (Exclusive Only) -->
+              <div id="sec-guestbook" class="px-5 py-6">
+                <div class="inv-surface rounded-2xl p-5 border inv-border shadow-sm">
+                  <p class="text-[10px] uppercase tracking-widest inv-accent-text font-bold text-center">Buku Tamu Digital</p>
+                  <h3 class="font-serif text-xl font-bold inv-primary-text text-center mb-4">Ucapan & Doa</h3>
+
+                  <form onsubmit="handleGuestbookSubmit(event)" class="space-y-2.5 mb-5">
+                    <input type="text" id="gb-name" required placeholder="Nama Anda" class="w-full px-3 py-2 rounded-xl border inv-border text-xs bg-white text-charcoal focus:outline-none" />
+                    <textarea id="gb-msg" required rows="2" placeholder="Tulis ucapan & doa terbaik untuk mempelai..." class="w-full px-3 py-2 rounded-xl border inv-border text-xs bg-white text-charcoal focus:outline-none"></textarea>
+                    <button type="submit" class="w-full py-2.5 rounded-xl inv-primary-bg text-white text-xs font-bold hover:opacity-90 transition">
+                      Kirim Ucapan
+                    </button>
+                  </form>
+
+                  <div id="inv-guestbook-list" class="space-y-2.5 max-h-56 overflow-y-auto phone-scroll pr-1">
+                    <!-- Populated by JS -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- 8. Penutup / Footer -->
+              <div class="px-6 pt-6 pb-8 text-center space-y-3">
+                <p class="text-xs inv-muted leading-relaxed">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+                <p class="font-serif text-lg font-bold inv-primary-text">Aditya & Nadia</p>
+                <div class="pt-4">
+                  <button onclick="switchMainTab('tab-website')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full inv-surface border inv-border text-[10px] font-semibold inv-muted hover:inv-primary-text transition">
+                    ✨ Dibuat dengan <strong class="inv-primary-text">InviteSpace</strong>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 3: PANEL ADMIN & DASBOR KLIEN (Di Balik Layar)                    -->
+  <!-- ===================================================================== -->
+  <section id="tab-admin" class="main-view hidden flex-1 py-8 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto space-y-6">
+
+      <!-- Admin Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-roseBeige shadow-sm">
+        <div>
+          <span class="px-2.5 py-1 rounded-full bg-burgundy/10 text-burgundy text-[11px] font-bold uppercase">Panel Pengelola & Dasbor Klien</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-1">Manajemen InviteSpace</h2>
+          <p class="text-xs text-charcoal/70 mt-1">Seluruh pesanan dari Tab 1 serta RSVP & Ucapan dari Tab 2 langsung tersinkronisasi di sini.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchAdminSubTab('sub-orders')" id="btn-sub-orders" class="admin-sub-btn px-4 py-2 rounded-xl text-xs font-bold bg-burgundy text-white transition">📋 Pesanan</button>
+          <button onclick="switchAdminSubTab('sub-rsvp')" id="btn-sub-rsvp" class="admin-sub-btn px-4 py-2 rounded-xl text-xs font-bold bg-cream text-charcoal transition">✅ Rekap RSVP</button>
+          <button onclick="switchAdminSubTab('sub-guestbook')" id="btn-sub-guestbook" class="admin-sub-btn px-4 py-2 rounded-xl text-xs font-bold bg-cream text-charcoal transition">💬 Moderasi Ucapan</button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-roseBeige">
+          <p class="text-xs text-charcoal/65 font-medium">Total Pesanan</p>
+          <p id="kpi-orders" class="font-serif text-3xl font-bold text-burgundy mt-1">0</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-roseBeige">
+          <p class="text-xs text-charcoal/65 font-medium">Pendapatan Tercatat</p>
+          <p id="kpi-revenue" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-1">Rp0</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-roseBeige">
+          <p class="text-xs text-charcoal/65 font-medium">Total Tamu Hadir (RSVP)</p>
+          <p id="kpi-rsvp" class="font-serif text-3xl font-bold text-emerald-700 mt-1">0</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-roseBeige">
+          <p class="text-xs text-charcoal/65 font-medium">Ucapan Buku Tamu</p>
+          <p id="kpi-wishes" class="font-serif text-3xl font-bold text-gold mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Sub-tab 1: Manajemen Pesanan -->
+      <div id="sub-orders" class="admin-sub-view bg-white rounded-3xl border border-roseBeige shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-roseBeige flex items-center justify-between">
+          <h3 class="font-serif text-xl font-bold text-charcoal">Daftar Pesanan Undangan</h3>
+          <button onclick="switchMainTab('tab-website'); document.getElementById('pesan').scrollIntoView();" class="px-3.5 py-2 rounded-xl bg-cream text-burgundy text-xs font-bold hover:bg-roseBeige/50 transition">+ Tambah Pesanan (Tab 1)</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-ivory text-xs uppercase text-charcoal/70 border-b border-roseBeige">
+              <tr>
+                <th class="px-5 py-3.5">Mempelai</th>
+                <th class="px-5 py-3.5">Paket & Tema</th>
+                <th class="px-5 py-3.5">Tanggal Acara</th>
+                <th class="px-5 py-3.5">Total</th>
+                <th class="px-5 py-3.5">Status Pengerjaan</th>
+                <th class="px-5 py-3.5 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody" class="divide-y divide-roseBeige">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sub-tab 2: Rekap RSVP & Dasbor Klien -->
+      <div id="sub-rsvp" class="admin-sub-view hidden bg-white rounded-3xl border border-roseBeige shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-roseBeige flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-charcoal">Rekap RSVP — Aditya & Nadia</h3>
+            <p id="rsvp-stats-line" class="text-xs text-charcoal/70 mt-0.5"></p>
+          </div>
+          <button onclick="exportRsvpCsv()" class="px-4 py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 transition flex items-center gap-2 self-start sm:self-auto">
+            <span>📊</span> Ekspor ke Excel (.csv)
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-ivory text-xs uppercase text-charcoal/70 border-b border-roseBeige">
+              <tr>
+                <th class="px-5 py-3.5">Nama Tamu</th>
+                <th class="px-5 py-3.5">Status Kehadiran</th>
+                <th class="px-5 py-3.5">Jumlah Kursi</th>
+                <th class="px-5 py-3.5">Waktu Konfirmasi</th>
+              </tr>
+            </thead>
+            <tbody id="admin-rsvp-tbody" class="divide-y divide-roseBeige">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sub-tab 3: Moderasi Buku Tamu -->
+      <div id="sub-guestbook" class="admin-sub-view hidden bg-white rounded-3xl border border-roseBeige shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-roseBeige">
+          <h3 class="font-serif text-xl font-bold text-charcoal">Moderasi Ucapan Buku Tamu</h3>
+          <p class="text-xs text-charcoal/70 mt-0.5">Sembunyikan atau hapus ucapan yang tidak pantas; perubahan langsung terlihat di Tab 2.</p>
+        </div>
+        <div id="admin-guestbook-list" class="divide-y divide-roseBeige">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS & TOAST NOTIFICATION                                           -->
+  <!-- ===================================================================== -->
+  <!-- Generic Modal Backdrop -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal(event)">
+    <div id="modal-content" class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-roseBeige fade-in-up" onclick="event.stopPropagation()">
+      <!-- Dynamic Content -->
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-charcoal text-white text-xs sm:text-sm font-semibold shadow-xl border border-gold/40">
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC (State, Theme Engine, Web Audio, CSV Export)        -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. DATA & STATE
+    const THEMES = [
+      { id: 'adat-jawa', name: 'Adat Jawa', desc: 'Cokelat emas klasik dengan nuansa tradisional Jawa.', swatch: ['#5C3A21', '#C59B5F', '#FBF6EE'] },
+      { id: 'modern-minimalis', name: 'Modern Minimalis', desc: 'Monokrom bersih, rapi, dan kontemporer.', swatch: ['#1F1F1F', '#737373', '#F8F8F8'] },
+      { id: 'rustic', name: 'Rustic', desc: 'Perpaduan terracotta hangat dan hijau sage alami.', swatch: ['#8C4A32', '#6B7F64', '#F7F3EE'] },
+      { id: 'floral', name: 'Floral', desc: 'Sentuhan blush pink lembut dan nuansa botani.', swatch: ['#9D4B5E', '#D68C9D', '#FDF7F8'] },
+      { id: 'islami', name: 'Islami', desc: 'Hijau zamrud elegan berpadu aksen emas.', swatch: ['#14533C', '#C59B5F', '#F3F8F5'] },
+      { id: 'elegan', name: 'Elegan', desc: 'Burgundy mewah dengan champagne gold khas InviteSpace.', swatch: ['#6B1D2F', '#C59B5F', '#FAF7F2'] }
+    ];
+
+    const PKG_PRICES = { Basic: 75000, Premium: 150000, Exclusive: 300000 };
+
+    let state = {
+      demoPkg: 'exclusive',
+      demoTheme: 'elegan',
+      guestName: 'Bapak/Ibu Budi Santoso',
+      coverOpen: false,
+      musicPlaying: false,
+      orders: [
+        { id: 'INV-001', couple: 'Aditya Pratama & Nadia Kusuma', pkg: 'Exclusive', theme: 'Elegan', date: '2027-04-18', wa: '081229001122', status: 'Terbit', slug: 'aditya-nadia' },
+        { id: 'INV-002', couple: 'Dimas Saputra & Larasati', pkg: 'Premium', theme: 'Adat Jawa', date: '2027-04-25', wa: '085640112233', status: 'Pratinjau Klien', slug: 'dimas-larasati' },
+        { id: 'INV-003', couple: 'Fajar Nugroho & Melati Putri', pkg: 'Basic', theme: 'Modern Minimalis', date: '2027-05-02', wa: '081391223344', status: 'Proses Desain', slug: 'fajar-melati' },
+        { id: 'INV-004', couple: 'Rizky Ramadhan & Aulia Rahma', pkg: 'Exclusive', theme: 'Islami', date: '2027-05-10', wa: '087830445566', status: 'Menunggu Pembayaran', slug: 'rizky-aulia' }
+      ],
+      rsvps: [
+        { id: 1, name: 'Bapak/Ibu Budi Santoso', status: 'Hadir', count: 2, time: 'Hari ini, 09:15' },
+        { id: 2, name: 'Rina Makeup (MUA Tegal)', status: 'Hadir', count: 2, time: 'Hari ini, 10:40' },
+        { id: 3, name: 'Andi Wijaya & Keluarga', status: 'Hadir', count: 4, time: 'Kemarin, 19:22' },
+        { id: 4, name: 'Sinta Dewi', status: 'Tidak Hadir', count: 1, time: 'Kemarin, 14:05' }
+      ],
+      guestbook: [
+        { id: 1, name: 'Rina Makeup', msg: 'Selamat menempuh hidup baru Aditya & Nadia! Semoga menjadi keluarga sakinah mawaddah warahmah.', visible: true, time: '2 jam lalu' },
+        { id: 2, name: 'Budi Santoso', msg: 'Barakallahu lakuma wa baraka alaikuma. Lancar sampai hari H di Kota Tegal!', visible: true, time: '5 jam lalu' },
+        { id: 3, name: 'Sinta Dewi', msg: 'Mohon maaf belum bisa hadir langsung, doa terbaik selalu menyertai kalian berdua.', visible: true, time: 'Kemarin' }
+      ]
+    };
+
+    // 2. NAVIGATION
+    function switchMainTab(tabId) {
+      document.querySelectorAll('.main-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.classList.remove('bg-burgundy', 'text-white', 'shadow');
+        btn.classList.add('text-ivory/80');
+      });
+      const activeBtn = document.getElementById('btn-' + tabId);
+      activeBtn.classList.add('bg-burgundy', 'text-white', 'shadow');
+      activeBtn.classList.remove('text-ivory/80');
+
+      if (tabId === 'tab-admin') renderAdminAll();
+      if (tabId === 'tab-demo') renderDemoState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchAdminSubTab(subId) {
+      document.querySelectorAll('.admin-sub-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById(subId).classList.remove('hidden');
+      document.querySelectorAll('.admin-sub-btn').forEach(btn => {
+        btn.classList.remove('bg-burgundy', 'text-white');
+        btn.classList.add('bg-cream', 'text-charcoal');
+      });
+      const active = document.getElementById('btn-' + subId);
+      active.classList.add('bg-burgundy', 'text-white');
+      active.classList.remove('bg-cream', 'text-charcoal');
+    }
+
+    // 3. TAB 1 RENDERING & ORDER FORM
+    function renderThemeCatalog() {
+      const grid = document.getElementById('theme-catalog-grid');
+      grid.innerHTML = THEMES.map(t => `
+        <div class="bg-white rounded-2xl border border-roseBeige overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div class="h-32 p-5 flex flex-col justify-between relative" style="background: linear-gradient(135deg, ${t.swatch[0]} 0%, ${t.swatch[1]} 100%);">
+            <div class="flex gap-1.5">
+              ${t.swatch.map(c => `<span class="w-4 h-4 rounded-full border border-white/60" style="background:${c}"></span>`).join('')}
+            </div>
+            <div class="text-white">
+              <p class="text-[10px] uppercase tracking-widest opacity-80">Tema InviteSpace</p>
+              <h3 class="font-serif text-xl font-bold">${t.name}</h3>
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <p class="text-xs text-charcoal/70 leading-relaxed mb-4">${t.desc}</p>
+            <button onclick="openDemoWith(null, '${t.id}')" class="w-full py-2.5 rounded-xl bg-ivory text-burgundy border border-burgundy/25 text-xs font-bold hover:bg-burgundy hover:text-white transition">
+              Pratinjau Tema →
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectPackageForOrder(pkgName) {
+      document.getElementById('ord-pkg').value = pkgName;
+      document.getElementById('pesan').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Paket ${pkgName} dipilih pada formulir pemesanan.`);
+    }
+
+    function openDemoWith(pkg, themeId) {
+      if (pkg) state.demoPkg = pkg;
+      if (themeId) state.demoTheme = themeId;
+      switchMainTab('tab-demo');
+    }
+
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      const groom = document.getElementById('ord-groom').value.trim();
+      const bride = document.getElementById('ord-bride').value.trim();
+      const date = document.getElementById('ord-date').value;
+      const wa = document.getElementById('ord-wa').value.trim();
+      const pkg = document.getElementById('ord-pkg').value;
+      const theme = document.getElementById('ord-theme').value;
+      const ref = document.getElementById('ord-ref').value.trim();
+
+      const newId = 'INV-00' + (state.orders.length + 1);
+      const slug = (groom.split(' ')[0] + '-' + bride.split(' ')[0]).toLowerCase().replace(/[^a-z0-9-]/g, '');
+
+      state.orders.unshift({
+        id: newId,
+        couple: `${groom} & ${bride}`,
+        pkg,
+        theme,
+        date,
+        wa,
+        status: 'Menunggu Pembayaran',
+        slug
+      });
+
+      updateAdminBadge();
+      document.getElementById('order-form').reset();
+
+      // Show WhatsApp Business confirmation preview modal
+      const priceText = 'Rp' + PKG_PRICES[pkg].toLocaleString('id-ID');
+      openModal(`
+        <div class="text-center space-y-3">
+          <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mx-auto">✓</div>
+          <h3 class="font-serif text-2xl font-bold text-charcoal">Pesanan Berhasil Dicatat!</h3>
+          <p class="text-xs text-charcoal/70">Pesanan <strong>${newId}</strong> telah masuk ke <strong>Panel Admin (Tab 3)</strong>. Berikut pratinjau pesan otomatis ke WhatsApp Business InviteSpace:</p>
+          <div class="text-left bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs text-charcoal space-y-1 font-mono">
+            <p>Halo Admin InviteSpace 👋</p>
+            <p>Saya ingin memesan undangan digital:</p>
+            <p>• Mempelai: <strong>${groom} & ${bride}</strong></p>
+            <p>• Paket: <strong>${pkg} (${priceText})</strong></p>
+            <p>• Tema: <strong>${theme}</strong></p>
+            <p>• Tanggal: <strong>${date}</strong></p>
+            ${ref ? `<p>• Kode Referral: <strong>${ref}</strong></p>` : ''}
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 pt-2">
+            <button onclick="closeModal(); switchMainTab('tab-admin');" class="py-2.5 rounded-xl bg-burgundy text-white text-xs font-bold">Lihat di Panel Admin</button>
+            <button onclick="closeModal()" class="py-2.5 rounded-xl bg-cream text-charcoal text-xs font-bold">Tutup</button>
+          </div>
+        </div>
+      `);
+    }
+
+    // 4. TAB 2: DEMO UNDANGAN DIGITAL
+    function renderSimThemeButtons() {
+      const wrap = document.getElementById('sim-theme-buttons');
+      wrap.innerHTML = THEMES.map(t => `
+        <button onclick="setDemoTheme('${t.id}')" id="sim-theme-${t.id}" class="sim-theme-btn py-2 px-2.5 rounded-xl border text-xs font-semibold flex items-center gap-2 transition">
+          <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-black/15" style="background:${t.swatch[0]}"></span>
+          <span class="truncate">${t.name}</span>
+        </button>
+      `).join('');
+    }
+
+    function setDemoPackage(pkg) {
+      state.demoPkg = pkg;
+      renderDemoState();
+    }
+
+    function setDemoTheme(themeId) {
+      state.demoTheme = themeId;
+      renderDemoState();
+    }
+
+    function updateGuestName(val) {
+      state.guestName = val.trim() || 'Tamu Undangan';
+      document.getElementById('cover-guest-name').textContent = state.guestName;
+      const encoded = state.guestName.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '');
+      document.getElementById('sim-url-preview').textContent = state.demoPkg === 'exclusive'
+        ? `invitespace.id/aditya-nadia?to=${encoded}`
+        : `invitespace.id/aditya-nadia`;
+    }
+
+    function renderDemoState() {
+      // Update Phone Theme Class
+      const screen = document.getElementById('phone-screen');
+      THEMES.forEach(t => screen.classList.remove('theme-' + t.id));
+      screen.classList.add('theme-' + state.demoTheme);
+
+      // Update Package Buttons UI
+      ['basic', 'premium', 'exclusive'].forEach(p => {
+        const btn = document.getElementById('sim-pkg-' + p);
+        if (p === state.demoPkg) {
+          btn.className = 'sim-pkg-btn py-2.5 px-2 rounded-xl border border-burgundy bg-burgundy text-white text-xs font-semibold transition shadow';
+        } else {
+          btn.className = 'sim-pkg-btn py-2.5 px-2 rounded-xl border border-roseBeige bg-ivory text-charcoal text-xs font-semibold transition hover:bg-cream';
+        }
+      });
+
+      // Update Theme Buttons UI
+      THEMES.forEach(t => {
+        const btn = document.getElementById('sim-theme-' + t.id);
+        if (!btn) return;
+        if (t.id === state.demoTheme) {
+          btn.className = 'sim-theme-btn py-2 px-2.5 rounded-xl border border-burgundy bg-burgundy/10 text-burgundy text-xs font-bold flex items-center gap-2 transition';
+        } else {
+          btn.className = 'sim-theme-btn py-2 px-2.5 rounded-xl border border-roseBeige bg-white text-charcoal text-xs font-medium flex items-center gap-2 transition hover:bg-ivory';
+        }
+      });
+
+      // Toggle features based on package tier
+      const isPrem = state.demoPkg === 'premium' || state.demoPkg === 'exclusive';
+      const isExcl = state.demoPkg === 'exclusive';
+
+      document.getElementById('cover-guest-box').classList.toggle('hidden', !isExcl);
+      document.getElementById('sec-lovestory').classList.toggle('hidden', !isPrem);
+      document.getElementById('loc-resepsi').classList.toggle('hidden', !isPrem);
+      document.getElementById('loc-ngunduh').classList.toggle('hidden', !isExcl);
+      document.getElementById('sec-rsvp').classList.toggle('hidden', !isPrem);
+      document.getElementById('sec-guestbook').classList.toggle('hidden', !isExcl);
+      document.getElementById('music-toggle-btn').classList.toggle('hidden', !isPrem || !state.coverOpen);
+
+      const descMap = {
+        basic: 'Paket Basic: Sampul, Profil Mempelai, Countdown, Galeri (maks. 6 foto), 1 Lokasi Google Maps.',
+        premium: 'Paket Premium: + Love Story, Musik Latar, Galeri (maks. 15 foto), 2 Lokasi Maps, & RSVP.',
+        exclusive: 'Paket Exclusive: + Tautan Personal Nama Tamu, Galeri (maks. 30 foto), 3 Lokasi Maps, RSVP Rekap, & Buku Tamu Digital.'
+      };
+      document.getElementById('sim-pkg-desc').textContent = descMap[state.demoPkg];
+
+      const limitMap = { basic: 'Maks. 6 Foto', premium: 'Maks. 15 Foto', exclusive: 'Maks. 30 Foto' };
+      document.getElementById('gallery-limit-badge').textContent = limitMap[state.demoPkg];
+
+      updateGuestName(document.getElementById('sim-guest-input').value);
+      renderDemoGallery();
+      renderDemoRsvpSummary();
+      renderDemoGuestbook();
+    }
+
+    function openInvitation() {
+      state.coverOpen = true;
+      const overlay = document.getElementById('inv-cover-overlay');
+      overlay.style.opacity = '0';
+      overlay.style.pointerEvents = 'none';
+      overlay.style.transform = 'translateY(-20px)';
+
+      const isPrem = state.demoPkg === 'premium' || state.demoPkg === 'exclusive';
+      if (isPrem) {
+        document.getElementById('music-toggle-btn').classList.remove('hidden');
+        startMusicBox();
+      }
+    }
+
+    function resetInvitationCover() {
+      state.coverOpen = false;
+      stopMusicBox();
+      const overlay = document.getElementById('inv-cover-overlay');
+      overlay.style.opacity = '1';
+      overlay.style.pointerEvents = 'auto';
+      overlay.style.transform = 'translateY(0)';
+      document.getElementById('inv-scroll-body').scrollTop = 0;
+      document.getElementById('music-toggle-btn').classList.add('hidden');
+    }
+
+    // Illustrated SVG Gallery Cards
+    function renderDemoGallery() {
+      const photos = [
+        { title: 'Prewedding Taman', mood: 'Cahaya Senja' },
+        { title: 'Sesi Adat Jawa', mood: 'Klasik & Anggun' },
+        { title: 'Pantai Alam Indah', mood: 'Kota Tegal' },
+        { title: 'Momen Lamaran', mood: 'Kebersamaan' }
+      ];
+      document.getElementById('inv-gallery-grid').innerHTML = photos.map((p, idx) => `
+        <button onclick="openPhotoLightbox('${p.title}', '${p.mood}')" class="group relative aspect-[4/3] rounded-xl inv-surface border inv-border overflow-hidden flex flex-col items-center justify-center p-3 text-center hover:scale-[1.02] transition">
+          <svg class="w-10 h-10 inv-primary-text opacity-40 mb-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z"/>
+          </svg>
+          <span class="text-[11px] font-bold inv-primary-text">${p.title}</span>
+          <span class="text-[9px] inv-muted">${p.mood}</span>
+        </button>
+      `).join('');
+    }
+
+    function openPhotoLightbox(title, mood) {
+      openModal(`
+        <div class="text-center space-y-3">
+          <div class="aspect-video rounded-2xl bg-cream border border-roseBeige flex flex-col items-center justify-center p-6">
+            <span class="text-4xl mb-2">📸</span>
+            <p class="font-serif text-xl font-bold text-burgundy">${title}</p>
+            <p class="text-xs text-charcoal/60">${mood} • Format WebP Terkompresi</p>
+          </div>
+          <button onclick="closeModal()" class="px-5 py-2 rounded-xl bg-burgundy text-white text-xs font-bold">Tutup Pratinjau</button>
+        </div>
+      `);
+    }
+
+    // RSVP & Guestbook Handlers (Synced live with Tab 3)
+    function handleRsvpSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('rsvp-name').value.trim();
+      const status = document.getElementById('rsvp-status').value;
+      const count = parseInt(document.getElementById('rsvp-count').value, 10);
+
+      state.rsvps.unshift({ id: Date.now(), name, status, count, time: 'Baru saja' });
+      document.getElementById('rsvp-name').value = '';
+      renderDemoRsvpSummary();
+      showToast('Konfirmasi RSVP tersimpan & masuk ke Panel Admin!');
+    }
+
+    function renderDemoRsvpSummary() {
+      const hadirCount = state.rsvps.filter(r => r.status === 'Hadir').reduce((acc, r) => acc + r.count, 0);
+      document.getElementById('rsvp-live-summary').textContent = `Total ${state.rsvps.length} konfirmasi masuk (${hadirCount} tamu hadir).`;
+    }
+
+    function handleGuestbookSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('gb-name').value.trim();
+      const msg = document.getElementById('gb-msg').value.trim();
+
+      state.guestbook.unshift({ id: Date.now(), name, msg, visible: true, time: 'Baru saja' });
+      document.getElementById('gb-name').value = '';
+      document.getElementById('gb-msg').value = '';
+      renderDemoGuestbook();
+      showToast('Ucapan terkirim! Bisa dimoderasi di Panel Admin (Tab 3).');
+    }
+
+    function renderDemoGuestbook() {
+      const list = document.getElementById('inv-guestbook-list');
+      const visibleWishes = state.guestbook.filter(g => g.visible);
+      if (visibleWishes.length === 0) {
+        list.innerHTML = `<p class="text-xs inv-muted text-center py-3">Belum ada ucapan yang ditampilkan.</p>`;
+        return;
+      }
+      list.innerHTML = visibleWishes.map(g => `
+        <div class="p-3 rounded-xl inv-bg border inv-border">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold inv-primary-text">${g.name}</span>
+            <span class="text-[9px] inv-muted">${g.time}</span>
+          </div>
+          <p class="text-[11px] inv-text mt-1 leading-relaxed">${g.msg}</p>
+        </div>
+      `).join('');
+    }
+
+    // 5. TAB 3: PANEL ADMIN & DASBOR KLIEN
+    function updateAdminBadge() {
+      document.getElementById('admin-badge').textContent = state.orders.length;
+    }
+
+    function renderAdminAll() {
+      // KPIs
+      const totalRev = state.orders.reduce((sum, o) => sum + (PKG_PRICES[o.pkg] || 0), 0);
+      const totalHadir = state.rsvps.filter(r => r.status === 'Hadir').reduce((sum, r) => sum + r.count, 0);
+      document.getElementById('kpi-orders').textContent = state.orders.length;
+      document.getElementById('kpi-revenue').textContent = 'Rp' + totalRev.toLocaleString('id-ID');
+      document.getElementById('kpi-rsvp').textContent = totalHadir + ' Org';
+      document.getElementById('kpi-wishes').textContent = state.guestbook.length;
+
+      // Orders Table
+      const statuses = ['Menunggu Pembayaran', 'Proses Desain', 'Pratinjau Klien', 'Terbit'];
+      document.getElementById('admin-orders-tbody').innerHTML = state.orders.map((o, i) => `
+        <tr class="hover:bg-ivory/60">
+          <td class="px-5 py-3.5">
+            <p class="font-bold text-charcoal">${o.couple}</p>
+            <p class="text-[11px] text-charcoal/60">${o.id} • WA: ${o.wa}</p>
+          </td>
+          <td class="px-5 py-3.5">
+            <span class="px-2 py-0.5 rounded-full bg-burgundy/10 text-burgundy text-[11px] font-bold">${o.pkg}</span>
+            <p class="text-xs text-charcoal/70 mt-0.5">${o.theme}</p>
+          </td>
+          <td class="px-5 py-3.5 text-xs text-charcoal/80">${o.date}</td>
+          <td class="px-5 py-3.5 font-semibold text-charcoal">Rp${(PKG_PRICES[o.pkg] || 0).toLocaleString('id-ID')}</td>
+          <td class="px-5 py-3.5">
+            <select onchange="updateOrderStatus(${i}, this.value)" class="px-2.5 py-1.5 rounded-lg border border-roseBeige text-xs font-semibold bg-white">
+              ${statuses.map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </td>
+          <td class="px-5 py-3.5 text-right">
+            <button onclick="openQrModal('${o.couple}', 'invitespace.id/${o.slug}')" class="px-3 py-1.5 rounded-lg bg-cream text-burgundy text-xs font-bold hover:bg-burgundy hover:text-white transition">
+              Link & QR
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      // RSVP Table
+      const cHadir = state.rsvps.filter(r => r.status === 'Hadir').length;
+      const cTidak = state.rsvps.filter(r => r.status === 'Tidak Hadir').length;
+      document.getElementById('rsvp-stats-line').textContent = `Hadir: ${cHadir} responden (${totalHadir} kursi) • Tidak Hadir: ${cTidak} responden`;
+
+      document.getElementById('admin-rsvp-tbody').innerHTML = state.rsvps.map(r => `
+        <tr class="hover:bg-ivory/60">
+          <td class="px-5 py-3.5 font-semibold text-charcoal">${r.name}</td>
+          <td class="px-5 py-3.5">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${r.status === 'Hadir' ? 'bg-emerald-100 text-emerald-800' : r.status === 'Tidak Hadir' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'}">${r.status}</span>
+          </td>
+          <td class="px-5 py-3.5 text-xs font-semibold">${r.count} Orang</td>
+          <td class="px-5 py-3.5 text-xs text-charcoal/60">${r.time}</td>
+        </tr>
+      `).join('');
+
+      // Guestbook Moderation
+      document.getElementById('admin-guestbook-list').innerHTML = state.guestbook.map(g => `
+        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm text-charcoal">${g.name}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${g.visible ? 'bg-emerald-100 text-emerald-800' : 'bg-charcoal/10 text-charcoal/60'}">${g.visible ? 'Tampil di Undangan' : 'Disembunyikan'}</span>
+              <span class="text-[11px] text-charcoal/50">${g.time}</span>
+            </div>
+            <p class="text-xs text-charcoal/80">${g.msg}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="toggleWishVisibility(${g.id})" class="px-3 py-1.5 rounded-lg border border-roseBeige text-xs font-bold hover:bg-cream transition">
+              ${g.visible ? 'Sembunyikan' : 'Tampilkan'}
+            </button>
+            <button onclick="deleteWish(${g.id})" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold hover:bg-rose-100 transition">
+              Hapus
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateOrderStatus(idx, newStatus) {
+      state.orders[idx].status = newStatus;
+      showToast(`Status pesanan ${state.orders[idx].id} diubah menjadi "${newStatus}".`);
+    }
+
+    function toggleWishVisibility(id) {
+      const item = state.guestbook.find(g => g.id === id);
+      if (item) {
+        item.visible = !item.visible;
+        renderAdminAll();
+        showToast(item.visible ? 'Ucapan ditampilkan di undangan.' : 'Ucapan disembunyikan dari undangan.');
+      }
+    }
+
+    function deleteWish(id) {
+      state.guestbook = state.guestbook.filter(g => g.id !== id);
+      renderAdminAll();
+      showToast('Ucapan dihapus permanen.');
+    }
+
+    function exportRsvpCsv() {
+      const header = ['Nama Tamu', 'Status Kehadiran', 'Jumlah Tamu', 'Waktu'];
+      const rows = state.rsvps.map(r => [`"${r.name}"`, `"${r.status}"`, r.count, `"${r.time}"`]);
+      const csv = [header.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Rekap_RSVP_InviteSpace.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File Rekap_RSVP_InviteSpace.csv berhasil diunduh!');
+    }
+
+    // 6. COUNTDOWN TIMER (Target: 18 April 2027 08:00 WIB)
+    function startCountdown() {
+      const target = new Date('2027-04-18T08:00:00+07:00').getTime();
+      function tick() {
+        const diff = Math.max(0, target - Date.now());
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+      }
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    // 7. WEB AUDIO API SYNTHESIZED MUSIC BOX (No external audio files)
+    let audioCtx = null;
+    let musicInterval = null;
+    const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 587.33, 698.46]; // Gentle C-major arpeggio
+    let noteIdx = 0;
+
+    function playNote(freq) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.1);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.1);
+    }
+
+    function startMusicBox() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        if (musicInterval) clearInterval(musicInterval);
+        state.musicPlaying = true;
+        document.getElementById('music-toggle-btn').classList.add('spin-slow');
+        playNote(notes[noteIdx++ % notes.length]);
+        musicInterval = setInterval(() => playNote(notes[noteIdx++ % notes.length]), 750);
+      } catch (err) {
+        // Fallback silently if browser blocks audio
+      }
+    }
+
+    function stopMusicBox() {
+      if (musicInterval) clearInterval(musicInterval);
+      musicInterval = null;
+      state.musicPlaying = false;
+      document.getElementById('music-toggle-btn').classList.remove('spin-slow');
+    }
+
+    function toggleMusic() {
+      if (state.musicPlaying) stopMusicBox();
+      else startMusicBox();
+    }
+
+    // 8. MODALS, QR CODE, PRIVACY, & CLIPBOARD
+    function openModal(html) {
+      document.getElementById('modal-content').innerHTML = html;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+    }
+
+    function openQrModal(coupleName, linkText) {
+      openModal(`
+        <div class="text-center space-y-4">
+          <h3 class="font-serif text-xl font-bold text-charcoal">Tautan & QR Code Undangan</h3>
+          <p class="text-xs text-charcoal/70">${coupleName}</p>
+          <div class="w-44 h-44 mx-auto p-3 bg-white border-2 border-charcoal rounded-2xl flex items-center justify-center">
+            <!-- Crisp Vector QR Code Pattern -->
+            <svg viewBox="0 0 100 100" class="w-full h-full fill-charcoal">
+              <rect x="4" y="4" width="26" height="26" rx="3"/><rect x="9" y="9" width="16" height="16" fill="white"/><rect x="13" y="13" width="8" height="8"/>
+              <rect x="70" y="4" width="26" height="26" rx="3"/><rect x="75" y="9" width="16" height="16" fill="white"/><rect x="79" y="13" width="8" height="8"/>
+              <rect x="4" y="70" width="26" height="26" rx="3"/><rect x="9" y="75" width="16" height="16" fill="white"/><rect x="13" y="79" width="8" height="8"/>
+              <rect x="38" y="8" width="8" height="8"/><rect x="52" y="8" width="10" height="8"/><rect x="38" y="22" width="16" height="8"/>
+              <rect x="8" y="38" width="14" height="8"/><rect x="28" y="38" width="10" height="16"/><rect x="44" y="40" width="14" height="14"/>
+              <rect x="64" y="38" width="10" height="10"/><rect x="80" y="38" width="14" height="16"/><rect x="12" y="54" width="12" height="10"/>
+              <rect x="40" y="62" width="12" height="12"/><rect x="58" y="58" width="16" height="10"/><rect x="80" y="62" width="12" height="14"/>
+              <rect x="40" y="80" width="18" height="12"/><rect x="64" y="76" width="10" height="16"/><rect x="80" y="82" width="14" height="10"/>
+            </svg>
+          </div>
+          <div class="p-2.5 rounded-xl bg-ivory border border-roseBeige text-xs font-mono break-all">${linkText}</div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="copyText('https://${linkText}')" class="py-2.5 rounded-xl bg-burgundy text-white text-xs font-bold">Salin Tautan</button>
+            <button onclick="closeModal()" class="py-2.5 rounded-xl bg-cream text-charcoal text-xs font-bold">Tutup</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openPrivacyModal() {
+      openModal(`
+        <div class="space-y-3">
+          <h3 class="font-serif text-xl font-bold text-burgundy">Syarat Layanan & Kebijakan Privasi</h3>
+          <div class="text-xs text-charcoal/80 space-y-2 leading-relaxed max-h-64 overflow-y-auto pr-1">
+            <p><strong>1. Pelindungan Data Pribadi (UU No. 27 Tahun 2022):</strong> Data mempelai, orang tua, foto, RSVP, dan ucapan tamu hanya digunakan untuk keperluan penayangan undangan dan tidak pernah dijual ke pihak ketiga.</p>
+            <p><strong>2. Penghapusan Data Otomatis:</strong> Setelah masa aktif undangan berakhir (30/90/180 hari sesuai paket), halaman undangan dinonaktifkan dan data pribadi dihapus secara berkala.</p>
+            <p><strong>3. Hak Cipta Aset:</strong> InviteSpace menggunakan font, ikon, dan musik berlisensi/bebas hak. Klien menjamin keaslian foto yang diunggah.</p>
+          </div>
+          <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-burgundy text-white text-xs font-bold">Saya Mengerti</button>
+        </div>
+      `);
+    }
+
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Tautan undangan berhasil disalin!');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    // 9. INITIALIZE
+    window.addEventListener('DOMContentLoaded', () => {
+      renderThemeCatalog();
+      renderSimThemeButtons();
+      renderDemoState();
+      updateAdminBadge();
+      startCountdown();
+    });
+  </script>
+</body>
+</html>
